@@ -1,0 +1,19 @@
+{
+  "name": "kairos",
+  "version": "1.0.0",
+  "description": "Turn ophthalmic surgery recordings into editable teaching timelines, captions and videos.",
+  "repository": "https://github.com/mglraimundo/kairos",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Kairos",
+    "shortDescription": "Edit ophthalmic surgery videos",
+    "longDescription": "Select teaching moments across anterior, posterior and combined surgery. Build editable FCPXML timelines and prepare captions, descriptions and optional MP4 renders.",
+    "category": "Productivity",
+    "capabilities": ["Read", "Write"],
+    "defaultPrompt": [
+      "Explain how to get started with Kairos.",
+      "Edit this recording into a teaching timeline.",
+      "Write English captions for this surgical video."
+    ]
+  }
+}

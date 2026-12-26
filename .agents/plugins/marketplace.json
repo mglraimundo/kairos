@@ -1,0 +1,12 @@
+{
+  "name": "kairos-marketplace",
+  "interface": { "displayName": "Kairos" },
+  "plugins": [
+    {
+      "name": "kairos",
+      "source": { "source": "local", "path": "./plugins/kairos" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "kairos-marketplace",
+  "owner": { "name": "mglraimundo" },
+  "metadata": { "description": "Kairos for ophthalmic surgery video editing." },
+  "plugins": [
+    {
+      "name": "kairos",
+      "source": "./plugins/kairos",
+      "description": "Edit ophthalmic surgery recordings into teaching videos and editable timelines."
+    }
+  ]
+}
