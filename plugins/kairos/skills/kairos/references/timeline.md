@@ -20,6 +20,14 @@ uv run /path/to/scripts/check_steps.py cuts.csv steps.csv
 
 ## Build and check the timeline
 
+Set `tcStart="0s"` on every exported project `sequence`, including revisions. The first timeline frame is `00:00:00:00`. When revising a nonzero start, subtract the old origin from positions in the project sequence’s timebase. Preserve relative timing, intentional opening gaps, source timecodes, clip-local offsets and retime maps. Keep SRT cues relative to frame zero.
+
+Verify the exported file before delivery. The full cut-list check below includes this test. For timelines outside its scope, run the start check separately and verify the edit using the appropriate checks below.
+
+```sh
+uv run /path/to/scripts/check_fcpxml_retimes.py timeline.fcpxml --start-only
+```
+
 Default new timelines and any requested MP4 renders to **1920 × 1080, progressive, square pixels (Full HD)** unless the user requests another resolution. Keep the chosen timeline frame rate. In FCPXML, point the project’s `sequence` at the timeline format and each `asset` at its native media format. Fit the full source frame proportionally. Preserve the canvas of a supplied timeline when revising it unless a resize is requested.
 
 Build the timeline from a frame-accurate cut list. Reference each original recording once as an FCPXML asset using its full file URL, and reuse that asset for every excerpt. Express frame durations and offsets as rational seconds. Encode speed changes as editable time maps and use the same source-to-timeline mapping for any requested MP4. Keep source audio when requested or meaningful.

@@ -72,9 +72,9 @@ Correct the caption and keep the shot. Export a five-minute MP4 and an SRT.
 
 | Output | When to request it |
 | --- | --- |
-| Editable FCPXML | Default for an edit. Import into Resolve and keep the source recordings and linked assets available. |
+| Editable FCPXML | Default for an edit. Every timeline starts at `00:00:00:00`. Keep source recordings and linked assets available for Resolve. |
 | MP4 | Ask for a playable render. New edits default to 1920 × 1080 progressive. Specify burned-in captions if desired. |
-| SRT | Ask for editable subtitles. Place the SRT at timeline start. With notes alone, timing is provisional. |
+| SRT | Ask for editable subtitles. In the Resolve Media Pool, right-click the imported SRT and choose **Insert Selected Subtitles to Timeline Using Timecode**. With notes alone, timing is provisional. |
 | Title and description | Request separately or alongside the edit. The default audience is ophthalmologists and the default language is US English. |
 | Instrumental music | Opt in and specify a style if desired. Music generation depends on the tools available in your client. |
 

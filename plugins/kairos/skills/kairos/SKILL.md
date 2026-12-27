@@ -8,7 +8,7 @@ description: Edit and revise ophthalmic surgery videos, including cataract and I
 ## Choose the task
 
 - **Introduction.** For a help request (`$kairos:kairos help` in Codex or `/kairos:kairos help` in Claude Code), a bare invocation without an active task or a question about getting started, use the introduction below. Answer specific questions directly.
-- **Edit or revision.** Deliver an editable FCPXML timeline by default. Work offline without launching or controlling DaVinci Resolve. Read [timeline preparation and verification](references/timeline.md) before reviewing source frames, building a timeline or rendering. Render an MP4 only when explicitly requested for this edit, including previews and revisions.
+- **Edit or revision.** Deliver an editable FCPXML timeline by default. Start every new or revised timeline at `00:00:00:00` and verify the exported project sequence has `tcStart="0s"`. Work offline without launching or controlling DaVinci Resolve. Read [timeline preparation and verification](references/timeline.md) before reviewing source frames, building a timeline or rendering. Render an MP4 only when explicitly requested for this edit, including previews and revisions.
 - **Other deliverables.** Produce only the requested text, captions or soundtrack when no edit is requested. Generate music only on explicit request. An MP4 request alone does not imply music or burned-in text.
 
 ### Introduction for new users
@@ -67,7 +67,7 @@ Open with the finding or history that explains the clinical problem. A sentence 
 
 ### Subtitles
 
-For a new SRT, start the first cue at `00:00:01,500` relative to the timeline start. Open with one or two short cues explaining the presentation unless already shown or directed otherwise. Preserve existing timing on unchanged passages of a revision.
+Leave the opening gap free of alignment placeholders. For a new SRT, start the first cue at `00:00:01,500` relative to the timeline start. Open with one or two short cues explaining the presentation unless already shown or directed otherwise. Preserve existing timing on unchanged passages of a revision.
 
 End every new or revised subtitle track with one standalone cue reading “Thank you for watching!” Show it for two seconds, starting five seconds before the edited video ends and ending three seconds before it ends. Leave the final three seconds free of subtitles. Recalculate the timing for each cut after any runtime change. Move an overlapping preceding cue earlier while keeping it aligned with the action. Verify that the sign-off appears only once.
 
@@ -77,7 +77,7 @@ Write as a colleague explaining the case. Use verbs and familiar terms such as �
 - **With timed notes**, follow the stated timebase and disclose when alignment rests on those notes alone.
 - **With prose alone**, use any supplied phase timings or estimate reading time in narrative order. Name the draft `*_provisional.srt` and explain that alignment remains to be checked.
 
-Write UTF-8 SubRip with sequential cue numbers, `HH:MM:SS,mmm --> HH:MM:SS,mmm` intervals and blank lines between cues. Break naturally into one or two lines. After the first cue's start, align new boundaries to known timeline frames before rounding to milliseconds. Check reading time, positive duration, order, overlap and bounds. Import the SRT at timeline start.
+Write UTF-8 SubRip with sequential cue numbers, `HH:MM:SS,mmm --> HH:MM:SS,mmm` intervals and blank lines between cues. Break naturally into one or two lines. After the first cue's start, align new boundaries to known timeline frames before rounding to milliseconds. Check reading time, positive duration, order, overlap and bounds. For automatic alignment in Resolve, right-click the imported SRT in the Media Pool and choose **Insert Selected Subtitles to Timeline Using Timecode**. Dragging the SRT to frame zero moves the first cue there and loses the opening gap.
 
 When embedding captions, use the same cues for the MP4 and a separately editable SRT. Check contrast, outlines, subscripts and placement throughout each cue, especially at view changes. Keep the instrument tips and guide-specific landmarks visible. Adjust the timing or position if needed. Flag any positioning that must be set after SRT import.
 

@@ -16,17 +16,26 @@ def seconds(element, key, default=None):
     return Fraction(value[:-1])
 
 
+def check_start(root):
+    sequences = root.findall(".//project/sequence")
+    if not sequences:
+        raise ValueError("No project sequence found")
+    for seq in sequences:
+        if seconds(seq, "tcStart") != 0:
+            raise ValueError('Project sequence must start at 00:00:00:00 (tcStart="0s")')
+    return sequences
+
+
 def check(path, cuts):
     root = ET.parse(path).getroot()
-    seq, = root.findall(".//project/sequence")
+    seq, = check_start(root)
     formats = {f.attrib["id"]: seconds(f, "frameDuration") for f in root.findall("resources/format")}
     assets = {a.attrib["id"]: a for a in root.findall("resources/asset")}
     dt = formats[seq.attrib["format"]]
     spine = seq.find("spine")
     if dt <= 0 or not cuts or spine is None or len(spine) != len(cuts):
         raise ValueError("Check sequence frame rate and number of cuts")
-    origin = seconds(seq, "tcStart", "0s")
-    cursor = origin
+    cursor = Fraction(0)
     retimed = 0
     for i, (clip, cut) in enumerate(zip(spine, cuts), 1):
         if clip.tag != "asset-clip":
@@ -63,18 +72,24 @@ def check(path, cuts):
             raise ValueError(f"Clip {i}: mapped source range {first/dt}..{end/dt} differs from intended "
                              f"{cut.start}..{cut.end} or is outside the recording")
         cursor += duration
-    if cursor - origin != seconds(seq, "duration"):
+    if cursor != seconds(seq, "duration"):
         raise ValueError("Sequence duration differs from cut list")
-    return len(cuts), retimed, int((cursor - origin) / dt)
+    return len(cuts), retimed, int(cursor / dt)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("timeline", type=Path)
-    parser.add_argument("cuts", type=Path)
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("cuts", type=Path, nargs="?")
+    mode.add_argument("--start-only", action="store_true", help="Only check project start timecodes")
     args = parser.parse_args()
     try:
-        total, changed, frames = check(args.timeline, read_cuts(args.cuts))
+        if args.start_only:
+            check_start(ET.parse(args.timeline).getroot())
+            print("Project start timecode OK: 00:00:00:00")
+        else:
+            total, changed, frames = check(args.timeline, read_cuts(args.cuts))
+            print(f"Offline timing OK: {total} clips, {changed} speed maps, {frames} frames")
     except (OSError, csv.Error, ValueError, KeyError, AttributeError, ET.ParseError, ZeroDivisionError) as error:
         parser.error(str(error))
-    print(f"Offline timing OK: {total} clips, {changed} speed maps, {frames} frames")
