@@ -1,6 +1,6 @@
 {
   "name": "kairos",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Turn ophthalmic surgery recordings into editable teaching timelines, captions and videos.",
   "repository": "https://github.com/mglraimundo/kairos",
   "skills": "./skills/",
