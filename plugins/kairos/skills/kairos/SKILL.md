@@ -67,7 +67,7 @@ Open with the finding or history that explains the clinical problem. A sentence 
 
 For a new SRT, start the first cue at `00:00:01,500` relative to the timeline start. Open with one or two short cues explaining the presentation unless already shown or directed otherwise. Preserve existing timing on unchanged passages of a revision.
 
-End every new or revised subtitle track with a single standalone cue reading “Thank you for watching!” Start it two seconds before the end of the edited video and keep it visible through the last frame. Recalculate its timing for each cut after any runtime change. Leave the preceding cue clear of the closing cue and avoid duplicating an existing sign-off.
+End every new or revised subtitle track with one standalone cue reading “Thank you for watching!” Show it for two seconds, starting five seconds before the edited video ends and ending three seconds before it ends. Leave the final three seconds free of subtitles. Recalculate the timing for each cut after any runtime change. Move an overlapping preceding cue earlier while keeping it aligned with the action. Verify that the sign-off appears only once.
 
 Write as a colleague explaining the case. Use verbs and familiar terms such as “rhexis,” “I/A” and “ILM.” Connect the visible reason for a decision to what happens next. “The hyaloid is still attached here” can orient the viewer before a subtle release. Name a relevant instrument change at its first confirmed use. Leave clear stretches of surgery between cues and omit repeated explanations.
 
