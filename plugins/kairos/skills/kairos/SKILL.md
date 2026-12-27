@@ -39,6 +39,8 @@ Log source ranges, visible actions, changes of plan and uncertainty. Keep record
 
 For new teaching edits, skip idle footage and start at 200% playback unless another speed is requested. Leave a few frames around each action. Return to real time if acceleration obscures a decisive moment and the speed is flexible. Sample the beginning, a representative middle and the end of long repetitive passes. Trim repetitions before shortening a change of technique, complication or result. Calculate runtime after retiming.
 
+Review the footage beyond the proposed ending. For anterior segment cases, favor a brief sponge check of the incisions when it is visible and fits the pace. Show contact and withdrawal, then let the viewer see the eye clearly for a moment before cutting away. If the check is absent, obscured or repetitive, finish on the clearest completed action and final view available. A routine check usually needs no caption.
+
 ### Revisions and multiple lengths
 
 Start from the latest approved cut or explicit cut list. Preserve unaffected tracks, transitions, retimes, titles, audio and the existing use of speech or captions. Apply new editing defaults only to new material. Flag a gap rather than silently restoring previously removed footage.

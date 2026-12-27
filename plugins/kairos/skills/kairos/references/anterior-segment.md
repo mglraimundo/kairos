@@ -11,7 +11,7 @@
 | Nucleus removal | First engagement, groove or chop, separation, representative fragment removal, last fragment and any change of strategy. | Show enough motion to explain the technique. Retain the transition to manual extraction or another approach if the plan changes. Avoid a cut that makes a fragment disappear without explanation. |
 | Cortex and capsule | Epinucleus removal, cortical aspiration, any difficult sector, capsule inspection, polishing or residual material when present. | Review movement of the bag and the tissue at the aspiration port. Keep a pause or release of traction that explains a subsequent support maneuver. |
 | Implantation | Bag preparation, IOL delivery, unfolding, haptic placement, optic position and final adjustment. | Track the optic and each haptic separately. Confirm the location from the footage or operative account. A centered optic alone does not establish where the haptics sit. |
-| Completion | Removal of support devices and viscoelastic, any final intracameral drug, wound hydration, suturing, leak check and final view. | Distinguish hydration from a check for leakage. The last still frame cannot establish wound integrity or pressure. |
+| Completion | Removal of support devices and viscoelastic, any final intracameral drug, wound hydration, suturing, leak check and final view. | Look beyond hydration for a brief sponge check at the incisions. Distinguish a check from surface drying. Let the instruments withdraw and, when possible, end on a clear view before speculum removal. The last still frame cannot establish wound integrity or pressure. |
 
 ## When the plan changes
 
