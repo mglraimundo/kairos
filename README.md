@@ -1,6 +1,6 @@
 # Kairos
 
-Kairos helps ophthalmologists turn surgical recordings into teaching videos with **Codex** or **Claude Code**. Give the agent the recordings and a teaching goal. It selects the operative moments, keeps the sequence in order and prepares an editable DaVinci Resolve timeline and subtitles for review. Once you approve them, Kairos finishes the video.
+Kairos helps ophthalmologists turn surgical recordings into teaching videos with **Codex** or **Claude Code**. Give the agent the recordings and a teaching goal. It selects the operative moments, keeps the sequence in order and prepares an editable DaVinci Resolve timeline and subtitles for review. Once you approve them, Kairos finishes the video and a short vertical Reel.
 
 > Edit this phacovitrectomy into a five-minute teaching video. Keep phaco brief. Show how the traction changes during segmentation and preserve the switch to bimanual dissection.
 
@@ -74,9 +74,11 @@ Correct the caption and keep the shot. Show me the revised subtitles.
 
 **Then say “Finish this version.”** Kairos applies a 1.005× zoom, short dissolves between shots and fast fades from and to black. It burns in captions over soft translucent black, places the approved name in the upper right and mixes original arcade synthwave at −10 dB. You can specify a different style, supply music, omit the credit or request individual outputs. Set a recurring credit by putting the exact display name on one line in `~/.config/kairos/credit.txt`.
 
-Kairos asks which moment to use for a thumbnail during review if you haven't specified one. Give a timestamp, a short range in the edited video or the name of a maneuver. You can also say “choose for me” or “skip the thumbnail.”
+During review, Kairos suggests a thumbnail frame and a [Reel highlight](plugins/kairos/skills/kairos/references/reels.md) and asks for any missing choices. Give a timestamp, a range in the edit or a maneuver. You can delegate either choice or skip either output. A Reel usually runs about 15 seconds. Ask for a preview if you want to check the phone layout before delivery. Kairos exports files locally and does not post them.
 
-Each finished case gets one local folder with six files by default.
+For recurring listing preferences, optionally add `~/.config/kairos/publishing.json` with the fields `surgeon`, `affiliation`, `title_style` and `description_style` as text. The [local profile](plugins/kairos/skills/kairos/references/finishing.md#local-publishing-preferences) keeps the surgeon and hospital together in the Markdown while the video uses the display name. Case-specific instructions and your own edits take precedence.
+
+Each finished case gets a local `kairos` subfolder with seven files by default.
 
 | File | Contents |
 | --- | --- |
@@ -85,7 +87,8 @@ Each finished case gets one local folder with six files by default.
 | SRT | Editable subtitles matching the burned-in cues. Avoid enabling duplicate captions when reopening the finished project. |
 | MP4 | Finished 1080p video with captions and mixed music. |
 | PNG | Full-resolution screenshot of the selected frame from the finished MP4, including any visible captions and 3D insets. |
-| Markdown | Suggested title and description in US English by default. |
+| Markdown | Suggested title and description in US English with any confirmed surgeon credit. |
+| `_Reel.mp4` | 1080 × 1920 highlight with the approved music and name. An approved animation can appear below the surgical view. |
 
 See the [finishing guide](plugins/kairos/skills/kairos/references/finishing.md) for styling, music and delivery checks. Music generation depends on the tools available in your client.
 
@@ -103,11 +106,11 @@ The [animation guide](plugins/kairos/skills/kairos/references/animation.md) cove
 
 ### Procedure and technique library
 
-The [library](plugins/kairos/skills/kairos/references/techniques/index.md) groups editing and optional animation guidance by procedure and maneuver. After delivering an edit, Kairos may ask whether to save a specific lesson for future cases. You decide which lessons to add.
+The [library](plugins/kairos/skills/kairos/references/techniques/index.md) groups editing and optional animation guidance by procedure and maneuver, including [ICL implantation](plugins/kairos/skills/kairos/references/techniques/icl.md) and [MSICS](plugins/kairos/skills/kairos/references/techniques/msics.md). After delivering an edit, Kairos may ask whether to save a specific lesson for future cases. You decide which lessons to add.
 
 ### Tools and review
 
-The plugin supplies editing instructions and Python checks for [timeline speed and source ranges](plugins/kairos/skills/kairos/scripts/check_fcpxml_retimes.py) and [coverage of marked steps](plugins/kairos/skills/kairos/scripts/check_steps.py). The checks use the Python standard library. The [timeline guide](plugins/kairos/skills/kairos/references/timeline.md) shows how to run them with [uv](https://docs.astral.sh/uv/).
+The plugin supplies editing instructions and Python checks for [timeline speed and source ranges](plugins/kairos/skills/kairos/scripts/check_fcpxml_retimes.py) and [coverage of marked steps](plugins/kairos/skills/kairos/scripts/check_steps.py). The [delivery checker](plugins/kairos/skills/kairos/scripts/check_delivery.py) distinguishes the two MP4s and supports older packages with `--no-reel` and `--no-thumbnail`. The basic checks use the Python standard library. Optional full video verification uses PyAV. The [timeline guide](plugins/kairos/skills/kairos/references/timeline.md) shows how to run them with [uv](https://docs.astral.sh/uv/).
 
 For video work, use a client with file access, shell execution and image inspection. Have a media tool such as FFmpeg with ffprobe available. The plugin does not bundle codecs or a rendering engine. Resolve is only needed if you want to open the timeline there.
 

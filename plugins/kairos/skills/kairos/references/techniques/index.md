@@ -4,6 +4,7 @@ Look up the procedure, then the maneuver. Each entry describes an editing choice
 
 | Procedure | Techniques |
 | --- | --- |
+| [Implantable collamer lens (ICL)](icl.md) | [Sideways emergence and injector rotation](icl.md#sideways-emergence-and-injector-rotation) · [Footplates and toric alignment](icl.md#footplates-and-toric-alignment) |
 | [Manual small-incision cataract surgery (MSICS)](msics.md) | [Tunnel construction](msics.md#tunnel-construction) · [Keratome entry](msics.md#keratome-entry) · [Bimanual nucleus rotation](msics.md#bimanual-nucleus-rotation) · [Phaco sandwich extraction](msics.md#phaco-sandwich-extraction) |
 
 ## Adding a lesson after an edit

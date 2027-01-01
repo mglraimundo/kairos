@@ -13,6 +13,10 @@
 | Implantation | Bag preparation, IOL delivery, unfolding, haptic placement, optic position and final adjustment. | Track the optic and each haptic separately. Confirm the location from the footage or operative account. A centered optic alone does not establish where the haptics sit. |
 | Completion | Removal of support devices and viscoelastic, any final intracameral drug, wound hydration, suturing, leak check and final view. | Look beyond hydration for a brief sponge check at the incisions. Distinguish a check from surface drying. Let the instruments withdraw and, when possible, end on a clear view before speculum removal. The last still frame cannot establish wound integrity or pressure. |
 
+### Wound hydration
+
+When condensing hydration, distinguish repeated attempts from different targets. If visible, keep the side ports, each side of the main incision and its roof in operative order. Follow the cannula through contact and withdrawal. Trim idle time between passes, checking that a dissolve does not hide a change of side. A single short caption can cover the sequence.
+
 ## When the plan changes
 
 - **Zonular weakness or trauma.** Show the first sign prompting support, the affected sector when documented and the response to each intervention. Distinguish temporary capsule retractors, a capsular tension ring and a capsular tension segment. For fixation, follow the eyelet, suture or other fixation element through positioning, adjustment and the final supported view. Keep removal of temporary support distinct from the final implant.
@@ -20,6 +24,8 @@
 - **Poor dilation, iris prolapse or iris repair.** Show the initial anatomy, first useful exposure, any recurrence and the effect of repositioning, suturing or device removal. Keep enough of a needle pass to identify the tissue engaged. Avoid concluding that a pupil abnormality is permanent from the intraoperative view.
 
 ## IOL and phakic lens procedures
+
+For phakic ICL cases, see [ICL implantation](techniques/icl.md) for injection, orientation and toric alignment.
 
 Establish which lens is present at the start. In an explantation followed by cataract surgery, distinguish removal of the pre-existing implant, removal of the crystalline lens and placement of the replacement IOL. Track each lens across cuts, especially when both are briefly visible.
 

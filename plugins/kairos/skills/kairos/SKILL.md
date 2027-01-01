@@ -1,6 +1,6 @@
 ---
 name: kairos
-description: Edit and revise ophthalmic surgery videos, including cataract and IOL procedures, corneal surgery, vitrectomy, scleral buckling and combined cases. Use for teaching edits, step selection, FCPXML timelines, MP4 renders, thumbnail screenshots, captions, video descriptions, optional 3D animations of specific surgical steps, instrumental music or an introduction to Kairos.
+description: Edit and revise ophthalmic surgery videos, including cataract and IOL procedures, corneal surgery, vitrectomy, scleral buckling and combined cases. Use for teaching edits, step selection, FCPXML timelines, MP4 renders, Instagram Reels, thumbnail screenshots, captions, video descriptions, optional 3D animations of specific surgical steps, instrumental music or an introduction to Kairos.
 ---
 
 # Kairos
@@ -11,6 +11,7 @@ description: Edit and revise ophthalmic surgery videos, including cataract and I
 - **New edit.** Use the two stages below. Keep the work and deliverables in the local workspace, off the source volume. Read [timeline preparation and verification](references/timeline.md) before reviewing source frames, building a timeline or rendering. Work offline without launching or controlling DaVinci Resolve.
 - **Revision.** Use the latest reviewed version. During review, return the revised draft. For an already finished case, update the affected deliverables in place, preserving approved choices. A change to the cut or subtitle wording reopens review of those changes unless the user directs you to finish them.
 - **Final approval.** When the user accepts the finished edit, follow [cleanup after final approval](references/finishing.md#cleanup-after-final-approval) for that case and version. Do this even if the approval arrives in a later message.
+- **Reel only.** Follow the [Reel guide](references/reels.md). Work from the supplied video or approved timeline and generate just the requested highlight.
 - **Thumbnail only.** Follow [thumbnail selection](references/finishing.md#thumbnail-selection) using the specified video. Ask for the moment if missing. For an existing delivery, add or update just the PNG without re-rendering the video.
 - **Specific requests.** Respect narrower requests such as just an SRT, a clean timeline, a soundtrack, a preview or a particular export. Do not expand these into a full edit. Explicit instructions about outputs or skipping review take precedence.
 
@@ -26,7 +27,7 @@ For requested animations, follow the [3D animation guide](references/animation.m
 
 Build a clean editable FCPXML with straight cuts and the intended retimes. Start every new or revised project at `00:00:00:00` and verify `tcStart="0s"`. Write the synchronized UTF-8 SRT. Keep these two draft files together in a local review folder outside the final delivery. Verify source ranges, duration, clinical sequence and subtitle timing. Present links, runtime, a concise account of the cut and the numbered subtitle text with timestamps for feedback. For batches, provide a readable numbered review per case.
 
-**Ask for the thumbnail moment during draft review** if the user has not already selected a moment, delegated the choice or declined a screenshot. Ask “Which timestamp or short range in the edited video should I use for the thumbnail?” A named maneuver also works. Group missing choices for a batch. If review is skipped, ask at finishing. Do not repeat the question when the selection is clear.
+**Ask about the thumbnail and Reel together during draft review.** Suggest a sharp frame and one short sequence with edited times and a reason for each. Ask “Which moment should I use for the thumbnail, and which part should the Reel highlight?” Accept a time, range, named maneuver, delegation or opt-out independently. Ask only for missing choices. Group them by case for batches. If draft review is skipped, ask at finishing. See [Reel selection and framing](references/reels.md).
 
 **Stop for the user's review of both picture and subtitles.** Save the cut list and review state in the work area. Apply feedback against the displayed cue numbers and version, then return the revised draft. Do not start finishing, generate music or render a final MP4 during review. A requested review preview stays separate. Silence, feedback on one cue or a runtime target alone does not approve the draft.
 
@@ -34,7 +35,7 @@ Build a clean editable FCPXML with straight cuts and the intended retimes. Start
 
 Proceed when the user approves the cut and subtitles or explicitly says to finish that version. Track approvals per case. Do not repeat the checkpoint for a version already approved. Read [finishing and delivery](references/finishing.md). Preserve the approved frames, retimes, runtime and cue text. Add the 1.005× zoom, short cross-dissolves, fast fades from and to black, burned-in captions, upper-right credit and original music at −10 dB. Render and verify the MP4.
 
-Extract the [chosen thumbnail](references/finishing.md#thumbnail-selection) from the finished MP4. Deliver **one local folder per finished case** with six matching files by default. Include an editable `.fcpxml`, stereo music `.wav`, editable `.srt`, finished `.mp4`, `.md` with the title and description, and a full-resolution `.png` screenshot. Keep drafts, intermediate files and checks elsewhere. Link the folder, video and thumbnail and report the frame time. Report any limitations or requested exceptions.
+Extract the [chosen thumbnail](references/finishing.md#thumbnail-selection) from the finished MP4. Generate a [vertical Reel](references/reels.md) of the chosen highlight by default. Deliver **seven files in a local subfolder named `kairos`** per case and length, for example `outputs/<case>/kairos/`. Include an editable `.fcpxml`, stereo music `.wav`, editable `.srt`, finished `.mp4`, `.md` with the title and description, a full-resolution `.png` screenshot and a separate `<stem>_Reel.mp4`. Keep drafts, intermediate files and checks elsewhere. Link the folder, main video, Reel and thumbnail and report the frame time. Report any limitations or requested exceptions.
 
 ### After delivery
 
@@ -49,7 +50,7 @@ At the end of a completed edit, you may ask one brief question if a correction o
 Explain Kairos briefly in the user's language. For help alone, stay in chat without opening media, creating files or starting an edit. If the user also requests work, follow the explanation with that work.
 
 1. Explain what to supply. For a first cut, provide the recordings and identify what viewers should learn. Mention optional details such as target length, playback speed, key moments and the operative account. For revisions, identify the reviewed version and give timestamps from it. A written account alone can support a description or provisional captions.
-2. Explain the two coverage choices below and the review checkpoint. Mention that users can request a synchronized 3D inset for a specific maneuver. First the user reviews an editable timeline and separate subtitles. After approval, the finished folder adds the scored, captioned MP4, WAV, Markdown listing and a PNG thumbnail from a moment the user chooses. The timeline links to the originals, so keep them available. Explain that accepting the finished video triggers cleanup of local drafts and working files.
+2. Explain the two coverage choices below and the review checkpoint. Mention that users can request a synchronized 3D inset for a specific maneuver. First the user reviews an editable timeline and separate subtitles. Ask the user to select a thumbnail moment and a Reel highlight during review. After approval, the `kairos` folder adds the scored, captioned MP4, WAV, Markdown listing, PNG thumbnail and 9:16 Reel. The timeline links to the originals, so keep them available. Explain that accepting the finished video triggers cleanup of local drafts and working files.
 3. Give one short, copyable example tailored to the user's case. If the procedure is unknown, use the current host’s invocation followed by a request such as `Edit this cataract recording into a three-minute teaching video. Focus on the capsular support decision.` Avoid presenting optional details as prerequisites.
 
 ## Select the surgical guide
@@ -82,11 +83,15 @@ Review the footage beyond the proposed ending. For anterior segment cases, favor
 
 Start from the latest approved cut or explicit cut list. Preserve unaffected tracks, transitions, retimes, titles, audio and the existing use of speech or captions. Apply new editing defaults only to new material. Flag a gap rather than silently restoring previously removed footage.
 
+When a user supplies a newer manual timeline, use its cuts and retimes as the baseline. Compare it with the last review, preserve omissions and map the requested changes by source frame. Read the current SRT and Markdown before writing. Retain the user’s wording, title, credit and deletions across exports. Check cue placement by text or stable identifier after renumbering. Track the thumbnail, Reel and any insets by maneuver so revisions preserve their intended frames.
+
 Before cutting, locate each quoted line and timestamp in the reviewed version. Map it to the relevant source frames when available. Record what to keep, reword or remove. Removing a repeated caption does not imply cutting the shot. For each runtime, map retained moments to the revised timeline, retime cues and review the corrected passages and adjacent cuts.
 
 ## Clinical accuracy and imaging
 
-Use the latest confirmed case details consistently in clip names, titles, captions, narration and listings. Flag conflicts between the account, file names and footage. Verify laterality and orientation before labeling a side. Do not infer agent identity, concentration, gauge, implant model, suture material or settings from color or habit. Keep postoperative outcomes distinct from intraoperative appearances.
+Use the latest confirmed case details consistently in clip names, titles, captions, narration and listings, including the Reel. Flag conflicts between the account, file names and footage. Verify laterality and orientation before labeling a side. Do not infer agent identity, concentration, gauge, implant model, suture material or settings from color or habit. Keep postoperative outcomes distinct from intraoperative appearances.
+
+If similar passes remain ambiguous and the distinction affects the edit, show a small labeled selection with original recording times and ask the surgeon to identify the relevant one. Record the choice and map it into the cut. For rotation, establish the viewpoint and any mirroring before labeling direction. Check corrections in the footage, inset, captions, listing and Reel together.
 
 Use only the requested original clinical images. Confirm modality, eye and visit from the supplied information. Distinguish color fundus images from autofluorescence and anterior segment OCT from retinal OCT. Fit each complete image proportionally without retouching or cropping. Place labels in the margins when possible. Keep visual acuity in the supplied notation and associate it with the correct visit.
 
@@ -98,7 +103,7 @@ The full text package includes a title, a listing description and an SRT. For na
 
 ### Titles and descriptions
 
-Lead with the diagnosis or pair it with the defining maneuver, as in “An encircling band for retinal dialysis.” Use a familiar abbreviation, device name or combined procedure when it helps identify the case. Preserve supplied titles unless a change is requested. Use “Resident case” when training is central and append `(#N)` for a known series number.
+Read [local publishing preferences](references/finishing.md#local-publishing-preferences) before drafting the listing. Prefer a short, natural, sentence-case title naming the procedure. Add the diagnosis or specific challenge when it helps identify the case. Avoid implying that a complication occurred when the surgeon prevented it. Use a familiar abbreviation, device name or combined procedure when it helps identify the case. Preserve supplied titles unless a change is requested. Use “Resident case” when training is central and append `(#N)` for a known series number.
 
 Open with the finding or history that explains the clinical problem. A sentence may suffice for a simple demonstration. For a complex case, follow the decisions and operative course in order. Include documented complications, conversions or outcomes. For a full YouTube listing, put supplied operator credits on a separate line and preserve relevant links, chapters and music credits. Update chapter times when the edit changes.
 
@@ -106,9 +111,9 @@ Open with the finding or history that explains the clinical problem. A sentence 
 
 Leave the opening gap free of alignment placeholders. For a new SRT, start the first cue at `00:00:01,500` relative to the timeline start. Open with one or two short cues explaining the presentation unless already shown or directed otherwise. Preserve existing timing on unchanged passages of a revision.
 
-End every new or revised subtitle track with one standalone cue reading “Thank you for watching!” Show it for two seconds, starting five seconds before the edited video ends and ending three seconds before it ends. Leave the final three seconds free of subtitles. Recalculate the timing for each cut after any runtime change. Move an overlapping preceding cue earlier while keeping it aligned with the action. Verify that the sign-off appears only once.
+End every new or revised main subtitle track with one standalone cue reading “Thank you for watching!” Show it for two seconds, starting five seconds before the edited video ends and ending three seconds before it ends. Leave the final three seconds free of subtitles. Recalculate the timing for each cut after any runtime change. Move an overlapping preceding cue earlier while keeping it aligned with the action. Verify that the sign-off appears only once.
 
-Write as a colleague explaining the case. Use verbs and familiar terms such as “rhexis,” “I/A” and “ILM.” Connect the visible reason for a decision to what happens next. “The hyaloid is still attached here” can orient the viewer before a subtle release. Name a relevant instrument change at its first confirmed use. Leave clear stretches of surgery between cues and omit repeated explanations.
+Write as a colleague explaining the case. Use verbs and familiar terms such as “rhexis,” “I/A” and “ILM.” Connect the visible reason for a decision to what happens next. “The hyaloid is still attached here” can orient the viewer before a subtle release. Name a relevant instrument change at its first confirmed use. Leave clear stretches of surgery between cues and omit repeated explanations. One caption can cover a sequence of related actions. Preserve each distinct visual step even when combining cues.
 
 - **With a finished cut or timeline and sources**, align cues to the visible action across retimes, cuts and dissolves. Use elapsed time from the first timeline frame.
 - **With timed notes**, follow the stated timebase and disclose when alignment rests on those notes alone.
