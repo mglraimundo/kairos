@@ -1,4 +1,4 @@
 interface:
   display_name: "Kairos"
   short_description: "Edit anterior, posterior and combined eye surgery videos"
-  default_prompt: "Use $kairos:kairos to edit my surgical footage into a teaching timeline, or explain how to get started if I have not supplied a case."
+  default_prompt: "Use $kairos:kairos to edit my surgical footage into a teaching video, starting with a timeline and subtitles for review, or explain how to get started if I have not supplied a case."

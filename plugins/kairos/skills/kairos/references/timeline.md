@@ -28,11 +28,11 @@ Verify the exported file before delivery. The full cut-list check below includes
 uv run /path/to/scripts/check_fcpxml_retimes.py timeline.fcpxml --start-only
 ```
 
-Default new timelines and any requested MP4 renders to **1920 × 1080, progressive, square pixels (Full HD)** unless the user requests another resolution. Keep the chosen timeline frame rate. In FCPXML, point the project’s `sequence` at the timeline format and each `asset` at its native media format. Fit the full source frame proportionally. Preserve the canvas of a supplied timeline when revising it unless a resize is requested.
+Default new timelines and MP4 renders to **1920 × 1080, progressive, square pixels (Full HD)** unless the user requests another resolution. Keep the chosen timeline frame rate. In FCPXML, point the project’s `sequence` at the timeline format and each `asset` at its native media format. Fit the source proportionally in the draft. Apply the finishing zoom to operative footage only after approval. Preserve the canvas of a supplied timeline when revising it unless a resize is requested.
 
-Build the timeline from a frame-accurate cut list. Reference each original recording once as an FCPXML asset using its full file URL, and reuse that asset for every excerpt. Express frame durations and offsets as rational seconds. Encode speed changes as editable time maps and use the same source-to-timeline mapping for any requested MP4. Keep source audio when requested or meaningful.
+Build the timeline from a frame-accurate cut list. Reference each original recording once as an FCPXML asset using its full file URL, and reuse that asset for every excerpt. Express frame durations and offsets as rational seconds. Encode speed changes as editable time maps and use the same source-to-timeline mapping for the MP4. Keep source audio when requested or meaningful.
 
-Resolve the sequence format reference and verify its dimensions against the requested canvas. Validate the XML structure, asset references, source in/out points, speeds and total timeline duration offline. Inspect the source frames at the timeline joins. If an MP4 was requested, also verify its dimensions against the sequence, decode it to check the frame count and compare the joins with the intended source frames. State which checks ran.
+Resolve the sequence format reference and verify its dimensions against the requested canvas. Validate the XML structure, asset references, source in/out points, speeds and total timeline duration offline. Inspect the source frames at the timeline joins. For each MP4, also verify its dimensions against the sequence, decode it to check the frame count and compare the joins with the intended source frames. State which checks ran.
 
 ### Resolve FCPXML speed changes
 
@@ -40,10 +40,12 @@ For new constant-speed cuts from zero-based recordings at the timeline frame rat
 
 At 1× omit the map. Otherwise use `timeMap frameSampling="floor"` with two linear `timept` pairs `(time,value) = (0,0), (L/s,L)`. Anchoring the map at the excerpt or reusing the unscaled source start can make Resolve show the beginning of the recording or double the intended source offset. Avoid both. At 25 fps, a 200% shot starting at source frame 11775 has `start="471/2s"` and must show source frame 11815 at clip frame 20.
 
-Before delivering a new flat edit in this mode, run [scripts/check_fcpxml_retimes.py](../scripts/check_fcpxml_retimes.py) against the original cut list, using the CSV columns above. Fix any mismatch and recheck.
+For the draft and the finished timeline in this mode, run [scripts/check_fcpxml_retimes.py](../scripts/check_fcpxml_retimes.py) against the original cut list, using the CSV columns above. Fix any mismatch and recheck.
 
 ```sh
 uv run /path/to/scripts/check_fcpxml_retimes.py timeline.fcpxml cuts.csv
 ```
 
 For mixed rates, nonzero source timecode, speed ramps or layered picture edits, verify the actual mapping separately. Check connected audio, captions and secondary layers independently of the picture validator.
+
+The checker accepts centered transitions between adjacent picture clips. It verifies handle bounds and preserves the cut positions. Check the actual dissolve, titles, audio and opening and closing fades separately using [finishing and delivery](finishing.md).

@@ -1,8 +1,8 @@
 # Kairos
 
-Kairos helps ophthalmologists turn surgical recordings into teaching videos with **Codex** or **Claude Code**. Give the agent the recordings and a teaching goal. It selects the operative moments, keeps the sequence in order and builds an editable FCPXML timeline for DaVinci Resolve.
+Kairos helps ophthalmologists turn surgical recordings into teaching videos with **Codex** or **Claude Code**. Give the agent the recordings and a teaching goal. It selects the operative moments, keeps the sequence in order and prepares an editable DaVinci Resolve timeline and subtitles for review. Once you approve them, Kairos finishes the video.
 
-> Edit this phacovitrectomy into a five-minute teaching video. Keep phaco brief. Show how the traction changes during segmentation and preserve the switch to bimanual dissection. Include an MP4 with English captions.
+> Edit this phacovitrectomy into a five-minute teaching video. Keep phaco brief. Show how the traction changes during segmentation and preserve the switch to bimanual dissection.
 
 [Install in Codex](#codex) · [Install in Claude Code](#claude-code) · [First edit](#first-edit) · [Update](#updates)
 
@@ -57,7 +57,7 @@ Work in a separate case folder. Give the agent access to the relevant files and 
 For a new teaching edit, Kairos starts at 2× playback and slows down brief decisive maneuvers when needed. Specify a different speed, duration or language in your request. For example, in Codex:
 
 ```text
-$kairos:kairos Edit case-01.mp4 into a 3-minute cataract teaching timeline.
+$kairos:kairos Edit case-01.mp4 into a 3-minute cataract teaching video.
 Keep the capsulorhexis rescue at normal speed. Show every step.
 ```
 
@@ -65,18 +65,26 @@ For a revision in Claude Code:
 
 ```text
 /kairos:kairos Revise the attached cut. At 01:05 we are still segmenting.
-Correct the caption and keep the shot. Export a five-minute MP4 and an SRT.
+Correct the caption and keep the shot. Show me the revised subtitles.
 ```
 
-### What you receive
+### Review and delivery
 
-| Output | When to request it |
+**First, review the edit.** Kairos provides a clean FCPXML timeline starting at `00:00:00:00`, a timed SRT and numbered captions for feedback. Refer to a cue number or timeline timestamp to revise the draft. In Resolve, right-click the imported SRT in the Media Pool and choose **Insert Selected Subtitles to Timeline Using Timecode**. Kairos waits for approval of the cut and subtitles before finishing.
+
+**Then say “Finish this version.”** Kairos applies a 1.005× zoom, short dissolves between shots and fast fades from and to black. It burns in captions over soft translucent black, places the approved name in the upper right and mixes original arcade synthwave at −10 dB. You can specify a different style, supply music, omit the credit or request individual outputs. Set a recurring credit by putting the exact display name on one line in `~/.config/kairos/credit.txt`.
+
+Each finished case gets one local folder with five files.
+
+| File | Contents |
 | --- | --- |
-| Editable FCPXML | Default for an edit. Every timeline starts at `00:00:00:00`. Keep source recordings and linked assets available for Resolve. |
-| MP4 | Ask for a playable render. New edits default to 1920 × 1080 progressive. Specify burned-in captions if desired. |
-| SRT | Ask for editable subtitles. In the Resolve Media Pool, right-click the imported SRT and choose **Insert Selected Subtitles to Timeline Using Timecode**. With notes alone, timing is provisional. |
-| Title and description | Request separately or alongside the edit. The default audience is ophthalmologists and the default language is US English. |
-| Instrumental music | Opt in for 1980s arcade synthwave with heavy synth bass, punchy gated drums, playful leads and a continuous beat, or request another style. Music generation depends on the tools available in your client. |
+| FCPXML | Editable timeline linked to the original recordings and delivered WAV. Keep those files available. |
+| WAV | Full-length stereo instrumental at the original mix level. |
+| SRT | Editable subtitles matching the burned-in cues. Avoid enabling duplicate captions when reopening the finished project. |
+| MP4 | Finished 1080p video with captions and mixed music. |
+| Markdown | Suggested title and description in US English by default. |
+
+See the [finishing guide](plugins/kairos/skills/kairos/references/finishing.md) for styling, music and delivery checks. Music generation depends on the tools available in your client.
 
 ### Tools and review
 

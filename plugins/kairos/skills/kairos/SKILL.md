@@ -8,16 +8,31 @@ description: Edit and revise ophthalmic surgery videos, including cataract and I
 ## Choose the task
 
 - **Introduction.** For a help request (`$kairos:kairos help` in Codex or `/kairos:kairos help` in Claude Code), a bare invocation without an active task or a question about getting started, use the introduction below. Answer specific questions directly.
-- **Edit or revision.** Deliver an editable FCPXML timeline by default. Start every new or revised timeline at `00:00:00:00` and verify the exported project sequence has `tcStart="0s"`. Work offline without launching or controlling DaVinci Resolve. Read [timeline preparation and verification](references/timeline.md) before reviewing source frames, building a timeline or rendering. Render an MP4 only when explicitly requested for this edit, including previews and revisions.
-- **Other deliverables.** Produce only the requested text, captions or soundtrack when no edit is requested. Generate music only on explicit request. An MP4 request alone does not imply music or burned-in text.
+- **New edit.** Use the two stages below. Keep the work and deliverables in the local workspace, off the source volume. Read [timeline preparation and verification](references/timeline.md) before reviewing source frames, building a timeline or rendering. Work offline without launching or controlling DaVinci Resolve.
+- **Revision.** Use the latest reviewed version. During review, return the revised draft. For an already finished case, update the affected deliverables in place, preserving approved choices. A change to the cut or subtitle wording reopens review of those changes unless the user directs you to finish them.
+- **Specific requests.** Respect narrower requests such as just an SRT, a clean timeline, a soundtrack, a preview or a particular export. Do not expand these into a full edit. Explicit instructions about outputs or skipping review take precedence.
+
+## Two-stage editing workflow
+
+### 1. Draft the cut and subtitles, then stop
+
+Build a clean editable FCPXML with straight cuts and the intended retimes. Start every new or revised project at `00:00:00:00` and verify `tcStart="0s"`. Write the synchronized UTF-8 SRT. Keep these two draft files together in a local review folder outside the final delivery. Verify source ranges, duration, clinical sequence and subtitle timing. Present links, runtime, a concise account of the cut and the numbered subtitle text with timestamps for feedback. For batches, provide a readable numbered review per case.
+
+**Stop for the user's review of both picture and subtitles.** Save the cut list and review state in the work area. Apply feedback against the displayed cue numbers and version, then return the revised draft. Do not start finishing, generate music or render a final MP4 during review. A requested review preview stays separate. Silence, feedback on one cue or a runtime target alone does not approve the draft.
+
+### 2. Finish the approved version
+
+Proceed when the user approves the cut and subtitles or explicitly says to finish that version. Track approvals per case. Do not repeat the checkpoint for a version already approved. Read [finishing and delivery](references/finishing.md). Preserve the approved frames, retimes, runtime and cue text. Add the 1.005× zoom, short cross-dissolves, fast fades from and to black, burned-in captions, upper-right credit and original music at −10 dB. Render and verify the MP4.
+
+Deliver **one local folder per finished case** containing exactly five files with a common stem by default. Include an editable `.fcpxml`, stereo music `.wav`, editable `.srt`, finished `.mp4` and `.md` with the title and description. Keep drafts, intermediate files and checks elsewhere. Link the folder and the finished video. Report any limitations or requested exceptions.
 
 ### Introduction for new users
 
 Explain Kairos briefly in the user's language. For help alone, stay in chat without opening media, creating files or starting an edit. If the user also requests work, follow the explanation with that work.
 
 1. Explain what to supply. For a first cut, provide the recordings and identify what viewers should learn. Mention optional details such as target length, playback speed, key moments and the operative account. For revisions, identify the reviewed version and give timestamps from it. A written account alone can support a description or provisional captions.
-2. Contrast the two coverage choices below in plain language. Explain that FCPXML is an editable timeline that links to the original files. Keep those files available. An MP4 is a playable video. An SRT is a separate, editable subtitle file. Mention optional embedded captions and instrumental music.
-3. Give one short, copyable example tailored to the user's case. If the procedure is unknown, use the current host’s invocation followed by a request such as `Edit this cataract recording into a three-minute teaching video. Focus on the capsular support decision. Include an MP4 with English captions.` Avoid presenting optional details as prerequisites.
+2. Explain the two coverage choices below and the review checkpoint. First the user reviews an editable timeline and separate subtitles. After approval, the finished folder adds the scored, captioned MP4, WAV and Markdown listing. The timeline links to the originals, so keep them available.
+3. Give one short, copyable example tailored to the user's case. If the procedure is unknown, use the current host’s invocation followed by a request such as `Edit this cataract recording into a three-minute teaching video. Focus on the capsular support decision.` Avoid presenting optional details as prerequisites.
 
 ## Select the surgical guide
 
@@ -79,12 +94,12 @@ Write as a colleague explaining the case. Use verbs and familiar terms such as �
 
 Write UTF-8 SubRip with sequential cue numbers, `HH:MM:SS,mmm --> HH:MM:SS,mmm` intervals and blank lines between cues. Break naturally into one or two lines. After the first cue's start, align new boundaries to known timeline frames before rounding to milliseconds. Check reading time, positive duration, order, overlap and bounds. For automatic alignment in Resolve, right-click the imported SRT in the Media Pool and choose **Insert Selected Subtitles to Timeline Using Timecode**. Dragging the SRT to frame zero moves the first cue there and loses the opening gap.
 
-When embedding captions, use the same cues for the MP4 and a separately editable SRT. Check contrast, outlines, subscripts and placement throughout each cue, especially at view changes. Keep the instrument tips and guide-specific landmarks visible. Adjust the timing or position if needed. Flag any positioning that must be set after SRT import.
+For the finished export, use the same cues for the MP4 and a separately editable SRT. Check contrast, outlines, subscripts and placement throughout each cue, especially at view changes. Keep the instrument tips and guide-specific landmarks visible. Adjust the timing or position if needed. Flag any positioning that must be set after SRT import.
 
 ## Instrumental soundtrack
 
-When the user requests music without specifying a style, create an original synthwave instrumental with the energy of a neon-lit 1980s arcade chase. Use heavy synth bass, punchy gated drums, playful retro leads and a continuous driving beat. Leave short gaps between lead phrases while the bass and drums keep moving. Vary the riffs, arpeggios and drum fills without mid-track drops or quiet resets, including at joins. Save the resolution and fade for the end.
+For approved edits and standalone music requests, reuse an approved track when available. Otherwise, unless directed differently, create an original synthwave instrumental with the energy of a neon-lit 1980s arcade chase. Use heavy synth bass, punchy gated drums, playful retro leads and a continuous driving beat. Leave short gaps between lead phrases while the bass and drums keep moving. Vary the riffs, arpeggios and drum fills without mid-track drops or quiet resets, including at joins. Save the resolution and fade for the end.
 
 Match the requested duration or the final edited runtime. Align musical phrases to named moments where natural without changing the picture edit.
 
-Deliver a stereo WAV aligned to timeline start unless otherwise specified. For consecutive pieces, match levels, join at a phrase boundary and account for overlap in the total length. Check the transition and ending in the final mix, including the MP4 if rendered.
+Use the host’s music generation tool when available. Keep identifying details and clinical media out of music prompts. Deliver one stereo WAV at its original mix level aligned to timeline start. Apply the −10 dB gain once in each playback path, never twice. For consecutive pieces, match levels, join at a phrase boundary and account for overlap in the total length. Check the transition and ending in the final mix, including the MP4 if rendered.

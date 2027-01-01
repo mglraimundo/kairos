@@ -1,4 +1,4 @@
-"""Check flat, constant-speed Resolve FCPXML against independent source cuts."""
+"""Check constant-speed Resolve picture cuts and centered dissolves against independent source cuts."""
 import argparse
 import csv
 import xml.etree.ElementTree as ET
@@ -33,13 +33,28 @@ def check(path, cuts):
     assets = {a.attrib["id"]: a for a in root.findall("resources/asset")}
     dt = formats[seq.attrib["format"]]
     spine = seq.find("spine")
-    if dt <= 0 or not cuts or spine is None or len(spine) != len(cuts):
+    if dt <= 0 or not cuts or spine is None or len(spine.findall("asset-clip")) != len(cuts):
         raise ValueError("Check sequence frame rate and number of cuts")
     cursor = Fraction(0)
     retimed = 0
-    for i, (clip, cut) in enumerate(zip(spine, cuts), 1):
-        if clip.tag != "asset-clip":
-            raise ValueError(f"Clip {i}: expected a flat asset-clip spine")
+    # A centered dissolve borrows handles without advancing the edit cursor.
+    handles = [[Fraction(0), Fraction(0)] for _ in cuts]
+    picture = []
+    position = Fraction(0)
+    for item in spine:
+        j = len(picture)
+        if item.tag == "transition":
+            half = seconds(item, "duration") / 2
+            if (not 0 < j < len(cuts) or handles[j][0] or half <= 0
+                    or (half / dt).denominator != 1 or seconds(item, "offset") != position - half):
+                raise ValueError(f"Expected one frame-aligned, centered transition after clip {j}")
+            handles[j-1][1] = handles[j][0] = half
+        elif item.tag == "asset-clip":
+            picture.append(item)
+            position += cuts[j].duration * dt
+        else:
+            raise ValueError(f"Unsupported primary storyline item: {item.tag}")
+    for i, (clip, cut) in enumerate(zip(picture, cuts), 1):
         asset = assets[clip.attrib["ref"]]
         url = urlsplit(asset.find("media-rep[@kind='original-media']").attrib["src"])
         if url.scheme != "file" or Path(unquote(url.path)).resolve() != cut.source:
@@ -71,6 +86,9 @@ def check(path, cuts):
         if not (0 <= first == cut.start * dt < end == cut.end * dt <= length):
             raise ValueError(f"Clip {i}: mapped source range {first/dt}..{end/dt} differs from intended "
                              f"{cut.start}..{cut.end} or is outside the recording")
+        before, after = handles[i-1]
+        if before + after > duration or first < before * speed or end + after * speed > length:
+            raise ValueError(f"Clip {i}: overlapping transitions or insufficient source handles")
         cursor += duration
     if cursor != seconds(seq, "duration"):
         raise ValueError("Sequence duration differs from cut list")
