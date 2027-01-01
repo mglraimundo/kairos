@@ -5,6 +5,7 @@ Look up the procedure, then the maneuver. Each entry describes an editing choice
 | Procedure | Techniques |
 | --- | --- |
 | [Implantable collamer lens (ICL)](icl.md) | [Sideways emergence and injector rotation](icl.md#sideways-emergence-and-injector-rotation) · [Footplates and toric alignment](icl.md#footplates-and-toric-alignment) |
+| [IOL implantation and optics](iol-optics.md) | [TECNIS PureSee posterior surface](iol-optics.md#tecnis-puresee-posterior-surface) · [Monofocal, trifocal and EDOF comparison](iol-optics.md#monofocal-trifocal-and-edof-comparison) |
 | [Manual small-incision cataract surgery (MSICS)](msics.md) | [Tunnel construction](msics.md#tunnel-construction) · [Keratome entry](msics.md#keratome-entry) · [Bimanual nucleus rotation](msics.md#bimanual-nucleus-rotation) · [Phaco sandwich extraction](msics.md#phaco-sandwich-extraction) |
 | [Phacoemulsification of a Morgagnian cataract](morgagnian.md) | [Capsular decompression](morgagnian.md#capsular-decompression) · [Free-floating nucleus](morgagnian.md#free-floating-nucleus) |
 

@@ -106,7 +106,9 @@ The [animation guide](plugins/kairos/skills/kairos/references/animation.md) cove
 
 ### Procedure and technique library
 
-The [library](plugins/kairos/skills/kairos/references/techniques/index.md) groups editing and optional animation guidance by procedure and maneuver, including [ICL implantation](plugins/kairos/skills/kairos/references/techniques/icl.md), [MSICS](plugins/kairos/skills/kairos/references/techniques/msics.md) and [Morgagnian cataracts](plugins/kairos/skills/kairos/references/techniques/morgagnian.md). After delivering an edit, Kairos may ask whether to save a specific lesson for future cases. You decide which lessons to add.
+The [library](plugins/kairos/skills/kairos/references/techniques/index.md) groups editing and optional animation guidance by procedure and maneuver, including [ICL implantation](plugins/kairos/skills/kairos/references/techniques/icl.md), [MSICS](plugins/kairos/skills/kairos/references/techniques/msics.md) and [Morgagnian cataracts](plugins/kairos/skills/kairos/references/techniques/morgagnian.md). The [IOL optics guide](plugins/kairos/skills/kairos/references/techniques/iol-optics.md) covers the TECNIS PureSee posterior surface and a comparison of monofocal, trifocal and extended depth of focus lenses.
+
+After delivering an edit, Kairos may ask whether to save a specific lesson for future cases. You decide which lessons to add.
 
 ### Tools and review
 
