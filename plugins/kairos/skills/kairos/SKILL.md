@@ -83,6 +83,8 @@ When embedding captions, use the same cues for the MP4 and a separately editable
 
 ## Instrumental soundtrack
 
-For requested original music, default to understated 1980s synth-pop or synthwave with pulsing bass, warm analog pads, arpeggios and a steady drum-machine groove. Keep it instrumental. Match the requested duration or the final edited runtime. Align musical phrases to named moments where natural without changing the picture edit.
+When the user requests music without specifying a style, create an original synthwave instrumental with the energy of a neon-lit 1980s arcade chase. Use heavy synth bass, punchy gated drums, playful retro leads and a continuous driving beat. Leave short gaps between lead phrases while the bass and drums keep moving. Vary the riffs, arpeggios and drum fills without mid-track drops or quiet resets, including at joins. Save the resolution and fade for the end.
+
+Match the requested duration or the final edited runtime. Align musical phrases to named moments where natural without changing the picture edit.
 
 Deliver a stereo WAV aligned to timeline start unless otherwise specified. For consecutive pieces, match levels, join at a phrase boundary and account for overlap in the total length. Check the transition and ending in the final mix, including the MP4 if rendered.

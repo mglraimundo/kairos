@@ -76,7 +76,7 @@ Correct the caption and keep the shot. Export a five-minute MP4 and an SRT.
 | MP4 | Ask for a playable render. New edits default to 1920 × 1080 progressive. Specify burned-in captions if desired. |
 | SRT | Ask for editable subtitles. In the Resolve Media Pool, right-click the imported SRT and choose **Insert Selected Subtitles to Timeline Using Timecode**. With notes alone, timing is provisional. |
 | Title and description | Request separately or alongside the edit. The default audience is ophthalmologists and the default language is US English. |
-| Instrumental music | Opt in and specify a style if desired. Music generation depends on the tools available in your client. |
+| Instrumental music | Opt in for 1980s arcade synthwave with heavy synth bass, punchy gated drums, playful leads and a continuous beat, or request another style. Music generation depends on the tools available in your client. |
 
 ### Tools and review
 
