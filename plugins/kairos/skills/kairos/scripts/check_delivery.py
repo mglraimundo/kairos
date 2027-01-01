@@ -91,7 +91,19 @@ def package_paths(folder, *, thumbnail=True, reel=True):
     return paths
 
 
-def check_video(path, size, duration=None, cadence=None):
+def check_reel_opening(frame):
+    """Catch a black leader. Inspect gradual fades and composition visually."""
+    gray = frame.reformat(width=90, height=160, format="gray")
+    plane = gray.planes[0]
+    pixels = memoryview(plane)
+    for row in range(gray.height):
+        start = row * plane.line_size
+        if max(pixels[start:start + gray.width]) > 12:
+            return
+    raise ValueError("Reel starts on black. Open at full brightness without a picture fade-in.")
+
+
+def check_video(path, size, duration=None, cadence=None, *, reel=False):
     """Decode the standard scored exports. A Reel has its own duration."""
     try:
         import av
@@ -117,6 +129,8 @@ def check_video(path, size, duration=None, cadence=None):
                 if (frame.pts is None or abs(frame.pts * frame.time_base - frames / fps) > frame.time_base
                         or frame.interlaced_frame):
                     raise ValueError(f"{path.name}: check video timing at frame {frames}")
+                if reel and frames == 0:
+                    check_reel_opening(frame)
                 frames += 1
             else:
                 if frame.pts is None or abs(frame.pts * frame.time_base - Fraction(samples, 48000)) > frame.time_base:
@@ -178,7 +192,7 @@ def check(folder, *, thumbnail=True, reel=True, verify_video=False):
         fps = 1 / seconds(fmt, "frameDuration")
         check_video(paths[".mp4"], (int(fmt.attrib["width"]), int(fmt.attrib["height"])), duration, fps)
         if reel:
-            check_video(paths["reel"], (1080, 1920), cadence=fps)
+            check_video(paths["reel"], (1080, 1920), cadence=fps, reel=True)
     return len(cues), duration
 
 

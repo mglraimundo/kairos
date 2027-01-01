@@ -5,7 +5,23 @@ import tempfile
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "plugins/kairos/skills/kairos/scripts"))
-from check_delivery import package_paths
+from check_delivery import check_reel_opening, package_paths
+
+
+class ReelOpening(unittest.TestCase):
+    def test_black_leader_excludes_padding(self):
+        try:
+            import av
+        except ImportError:
+            self.skipTest("PyAV is optional")
+        frame = av.VideoFrame(90, 160, "gray")
+        plane = frame.planes[0]
+        stride = plane.line_size
+        plane.update((bytes(90) + bytes([255]) * (stride - 90)) * 160)
+        with self.assertRaisesRegex(ValueError, "Reel starts on black"):
+            check_reel_opening(frame)
+        plane.update(bytes([100]) * plane.buffer_size)
+        check_reel_opening(frame)
 
 
 class DeliveryPaths(unittest.TestCase):
