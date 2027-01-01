@@ -94,6 +94,10 @@ Name the steps you want illustrated. Kairos can suggest an inset when the micros
 
 The [animation guide](plugins/kairos/skills/kairos/references/animation.md) covers timing, anatomy and review. The insets appear in the rendered MP4. The standard FCPXML keeps the underlying surgery editable without the insets.
 
+### Procedure and technique library
+
+The [library](plugins/kairos/skills/kairos/references/techniques/index.md) groups editing and optional animation guidance by procedure and maneuver. After delivering an edit, Kairos may ask whether to save a specific lesson for future cases. You decide which lessons to add.
+
 ### Tools and review
 
 The plugin supplies editing instructions and Python checks for [timeline speed and source ranges](plugins/kairos/skills/kairos/scripts/check_fcpxml_retimes.py) and [coverage of marked steps](plugins/kairos/skills/kairos/scripts/check_steps.py). The checks use the Python standard library. The [timeline guide](plugins/kairos/skills/kairos/references/timeline.md) shows how to run them with [uv](https://docs.astral.sh/uv/).

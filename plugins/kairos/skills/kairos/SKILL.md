@@ -32,6 +32,10 @@ Proceed when the user approves the cut and subtitles or explicitly says to finis
 
 Deliver **one local folder per finished case** containing exactly five files with a common stem by default. Include an editable `.fcpxml`, stereo music `.wav`, editable `.srt`, finished `.mp4` and `.md` with the title and description. Keep drafts, intermediate files and checks elsewhere. Link the folder and the finished video. Report any limitations or requested exceptions.
 
+### After delivery
+
+At the end of a completed edit, you may ask one brief question if a correction or teaching choice would help future edits. Name the technique and the exact lesson you propose to add to the [library](references/techniques/index.md). Skip routine prompts, repeated suggestions and intermediate drafts. Deliver the work regardless of the answer. Save a lesson only when the user explicitly requests or accepts it. Approval of a video alone covers that video.
+
 ### Introduction for new users
 
 Explain Kairos briefly in the user's language. For help alone, stay in chat without opening media, creating files or starting an edit. If the user also requests work, follow the explanation with that work.
@@ -47,6 +51,10 @@ Read the relevant sections before choosing shots or describing a maneuver. Class
 - [Anterior segment](references/anterior-segment.md) covers cataract, capsule and zonules, pupil and iris, anterior vitrectomy, IOL procedures and corneal surgery. An anterior vitrectomy or history of PPV alone does not make the current case combined.
 - [Posterior segment](references/posterior-segment.md) covers pars plana vitrectomy (PPV), diabetic and macular dissection, retinal detachment and external buckling, including PPV with a buckle.
 - **Both segments.** Read both guides for phacovitrectomy and any planned or unplanned work spanning both segments. Use one chronological log. Check for ports before phaco, the timing of IOL implantation, wound management, the switch to posterior viewing and any return to the anterior chamber. Follow a displaced implant or lens material across views. Allocate time according to the teaching aim, preserving decisions that affect visibility, support or the next approach.
+
+### Procedure and technique library
+
+Check the [technique library](references/techniques/index.md) for a matching procedure. Read only the sections that apply to the recorded technique. Use the current footage, operative account and user corrections to decide what applies. Library entries never activate animation automatically.
 
 ## Review and select footage
 
