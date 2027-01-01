@@ -86,6 +86,14 @@ Each finished case gets one local folder with five files.
 
 See the [finishing guide](plugins/kairos/skills/kairos/references/finishing.md) for styling, music and delivery checks. Music generation depends on the tools available in your client.
 
+### Optional 3D animations
+
+Name the steps you want illustrated. Kairos can suggest an inset when the microscope view hides a tissue plane or instrument movement. It only animates steps you request or accept, even if you ask to show every step.
+
+> Add synchronized 3D insets for keratome entry and nucleus delivery in this MSICS case. Show where the blade enters the anterior chamber and how the wound stretches around the nucleus.
+
+The [animation guide](plugins/kairos/skills/kairos/references/animation.md) covers timing, anatomy and review. The insets appear in the rendered MP4. The standard FCPXML keeps the underlying surgery editable without the insets.
+
 ### Tools and review
 
 The plugin supplies editing instructions and Python checks for [timeline speed and source ranges](plugins/kairos/skills/kairos/scripts/check_fcpxml_retimes.py) and [coverage of marked steps](plugins/kairos/skills/kairos/scripts/check_steps.py). The checks use the Python standard library. The [timeline guide](plugins/kairos/skills/kairos/references/timeline.md) shows how to run them with [uv](https://docs.astral.sh/uv/).

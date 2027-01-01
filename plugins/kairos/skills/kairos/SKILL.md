@@ -1,6 +1,6 @@
 ---
 name: kairos
-description: Edit and revise ophthalmic surgery videos, including cataract and IOL procedures, corneal surgery, vitrectomy, scleral buckling and combined cases. Use for teaching edits, step selection, FCPXML timelines, MP4 renders, captions, video descriptions, instrumental music or an introduction to Kairos.
+description: Edit and revise ophthalmic surgery videos, including cataract and IOL procedures, corneal surgery, vitrectomy, scleral buckling and combined cases. Use for teaching edits, step selection, FCPXML timelines, MP4 renders, captions, video descriptions, optional 3D animations of specific surgical steps, instrumental music or an introduction to Kairos.
 ---
 
 # Kairos
@@ -11,6 +11,12 @@ description: Edit and revise ophthalmic surgery videos, including cataract and I
 - **New edit.** Use the two stages below. Keep the work and deliverables in the local workspace, off the source volume. Read [timeline preparation and verification](references/timeline.md) before reviewing source frames, building a timeline or rendering. Work offline without launching or controlling DaVinci Resolve.
 - **Revision.** Use the latest reviewed version. During review, return the revised draft. For an already finished case, update the affected deliverables in place, preserving approved choices. A change to the cut or subtitle wording reopens review of those changes unless the user directs you to finish them.
 - **Specific requests.** Respect narrower requests such as just an SRT, a clean timeline, a soundtrack, a preview or a particular export. Do not expand these into a full edit. Explicit instructions about outputs or skipping review take precedence.
+
+## Optional 3D animations
+
+Keep animations off by default, including in full mode. Animate only the specific steps the user requests or explicitly accepts for this case. If the microscope view hides a useful teaching point, you may briefly suggest a named maneuver and explain what a 3D view would reveal. Continue the ordinary edit without waiting for a response. If the user asks for 3D without specifying steps, ask which to illustrate and offer concrete candidates. Skip this question when the steps are already clear.
+
+For requested animations, follow the [3D animation guide](references/animation.md). Map the selected moments during draft review. Composite the insets during finishing or as a revision of an approved video. Keep the standard review and delivery workflow intact.
 
 ## Two-stage editing workflow
 
@@ -31,7 +37,7 @@ Deliver **one local folder per finished case** containing exactly five files wit
 Explain Kairos briefly in the user's language. For help alone, stay in chat without opening media, creating files or starting an edit. If the user also requests work, follow the explanation with that work.
 
 1. Explain what to supply. For a first cut, provide the recordings and identify what viewers should learn. Mention optional details such as target length, playback speed, key moments and the operative account. For revisions, identify the reviewed version and give timestamps from it. A written account alone can support a description or provisional captions.
-2. Explain the two coverage choices below and the review checkpoint. First the user reviews an editable timeline and separate subtitles. After approval, the finished folder adds the scored, captioned MP4, WAV and Markdown listing. The timeline links to the originals, so keep them available.
+2. Explain the two coverage choices below and the review checkpoint. Mention that users can request a synchronized 3D inset for a specific maneuver. First the user reviews an editable timeline and separate subtitles. After approval, the finished folder adds the scored, captioned MP4, WAV and Markdown listing. The timeline links to the originals, so keep them available.
 3. Give one short, copyable example tailored to the user's case. If the procedure is unknown, use the current host’s invocation followed by a request such as `Edit this cataract recording into a three-minute teaching video. Focus on the capsular support decision.` Avoid presenting optional details as prerequisites.
 
 ## Select the surgical guide

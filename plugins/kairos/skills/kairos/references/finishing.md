@@ -9,6 +9,8 @@ Use this stage for an approved cut and subtitle track, or when the user explicit
 - Shorten a dissolve if motion doubles, handles are limited or a join changes speed on continuous footage. Never restore rejected attempts or obscure a decisive contact. If no safe overlap exists, keep a straight cut and flag the exception. Do not accumulate overlap by shortening the sequence.
 - Apply **fast linear fades** from full black at the start and to full black at the end, each eight frames at 25p (about 0.32 seconds). Fade the complete picture including the credit. Set the first and last displayed frames to black. For N frames and a fade of F intervals, fade in from frame 0 to F and out from N−1−F to N−1. For example, use FFmpeg `fade=in:0:8,fade=out:8241:8` for 8,250 frames. In the timeline use opacity fades on the first and last shots and the credit. Preserve the final clear view before the fade.
 
+For explicitly selected [3D animations](animation.md), composite the insets over the framed surgery before captions, credit and final fades. Check the combined picture. Leave all other cases free of animation.
+
 ## Text and credit
 
 Burn the approved SRT into the MP4 after framing and dissolves. At 1080p use white Avenir Next Demi Bold at about 45 px with 56 px line spacing or a comparable readable sans serif. Center one or two lines in a single soft black panel at about 66% opacity with 24 px horizontal and 15 px vertical padding, a 15 px radius and a lightly feathered edge. Leave about 54 px below the panel. Scale these dimensions with the canvas. Move individual cues to the upper center when the lower third covers the action. Inspect the entire cue for instrument tips, tissue, credit and logo clearance. Keep the sign-off ending three seconds before the end.
