@@ -86,6 +86,10 @@ Each finished case gets one local folder with five files.
 
 See the [finishing guide](plugins/kairos/skills/kairos/references/finishing.md) for styling, music and delivery checks. Music generation depends on the tools available in your client.
 
+### Cleanup after final approval
+
+Kairos keeps working files while you review the finished video. Once you approve the final export, it verifies the delivery package, moves that case’s local drafts and working files to Trash, then checks the package again. The original recordings and other cases stay untouched. Ask to keep any extras, such as 3D scene files, before or when you approve the final edit.
+
 ### Optional 3D animations
 
 Name the steps you want illustrated. Kairos can suggest an inset when the microscope view hides a tissue plane or instrument movement. It only animates steps you request or accept, even if you ask to show every step.

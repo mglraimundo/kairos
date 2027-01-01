@@ -10,6 +10,7 @@ description: Edit and revise ophthalmic surgery videos, including cataract and I
 - **Introduction.** For a help request (`$kairos:kairos help` in Codex or `/kairos:kairos help` in Claude Code), a bare invocation without an active task or a question about getting started, use the introduction below. Answer specific questions directly.
 - **New edit.** Use the two stages below. Keep the work and deliverables in the local workspace, off the source volume. Read [timeline preparation and verification](references/timeline.md) before reviewing source frames, building a timeline or rendering. Work offline without launching or controlling DaVinci Resolve.
 - **Revision.** Use the latest reviewed version. During review, return the revised draft. For an already finished case, update the affected deliverables in place, preserving approved choices. A change to the cut or subtitle wording reopens review of those changes unless the user directs you to finish them.
+- **Final approval.** When the user accepts the finished edit, follow [cleanup after final approval](references/finishing.md#cleanup-after-final-approval) for that case and version. Do this even if the approval arrives in a later message.
 - **Specific requests.** Respect narrower requests such as just an SRT, a clean timeline, a soundtrack, a preview or a particular export. Do not expand these into a full edit. Explicit instructions about outputs or skipping review take precedence.
 
 ## Optional 3D animations
@@ -34,6 +35,10 @@ Deliver **one local folder per finished case** containing exactly five files wit
 
 ### After delivery
 
+Keep working files available for revisions until the user explicitly approves the finished video. Approving the draft, saying “finish this version,” receiving a render or requesting changes leaves cleanup pending. A revision needs approval of the revised export.
+
+**On final approval, clean up by default without a separate confirmation.** Follow the [cleanup checks](references/finishing.md#cleanup-after-final-approval). Keep only the verified delivery package for that case and move its superseded local files to Trash. Honor requests to retain additional material. Preserve originals, shared files and other cases.
+
 At the end of a completed edit, you may ask one brief question if a correction or teaching choice would help future edits. Name the technique and the exact lesson you propose to add to the [library](references/techniques/index.md). Skip routine prompts, repeated suggestions and intermediate drafts. Deliver the work regardless of the answer. Save a lesson only when the user explicitly requests or accepts it. Approval of a video alone covers that video.
 
 ### Introduction for new users
@@ -41,7 +46,7 @@ At the end of a completed edit, you may ask one brief question if a correction o
 Explain Kairos briefly in the user's language. For help alone, stay in chat without opening media, creating files or starting an edit. If the user also requests work, follow the explanation with that work.
 
 1. Explain what to supply. For a first cut, provide the recordings and identify what viewers should learn. Mention optional details such as target length, playback speed, key moments and the operative account. For revisions, identify the reviewed version and give timestamps from it. A written account alone can support a description or provisional captions.
-2. Explain the two coverage choices below and the review checkpoint. Mention that users can request a synchronized 3D inset for a specific maneuver. First the user reviews an editable timeline and separate subtitles. After approval, the finished folder adds the scored, captioned MP4, WAV and Markdown listing. The timeline links to the originals, so keep them available.
+2. Explain the two coverage choices below and the review checkpoint. Mention that users can request a synchronized 3D inset for a specific maneuver. First the user reviews an editable timeline and separate subtitles. After approval, the finished folder adds the scored, captioned MP4, WAV and Markdown listing. The timeline links to the originals, so keep them available. Explain that accepting the finished video triggers cleanup of local drafts and working files.
 3. Give one short, copyable example tailored to the user's case. If the procedure is unknown, use the current host’s invocation followed by a request such as `Edit this cataract recording into a three-minute teaching video. Focus on the capsular support decision.` Avoid presenting optional details as prerequisites.
 
 ## Select the surgical guide

@@ -1,6 +1,6 @@
 # Finishing and delivery
 
-Use this stage for an approved cut and subtitle track, or when the user explicitly asks to finish. Keep the approved draft and original recordings intact. Work from the cut list, source recordings and latest SRT. Keep scripts, proxies, review files and previous exports in the work area. Never put generated files on the source NAS by default.
+Use this stage for an approved cut and subtitle track, or when the user explicitly asks to finish. Keep the approved draft until final approval. Always preserve the original recordings. Work from the cut list, source recordings and latest SRT. Group generated files by case in the local work area. Track which drafts, scripts, proxies, review files and previous exports belong to each case so cleanup can target them safely. Never put generated files on the source NAS by default.
 
 ## Picture and timing
 
@@ -43,3 +43,13 @@ Use [the timeline checks](timeline.md) and run the [delivery check](../scripts/c
 uv run /path/to/scripts/check_fcpxml_retimes.py /path/to/finished/Kairos_case-01.fcpxml cuts.csv
 uv run /path/to/scripts/check_delivery.py /path/to/finished
 ```
+
+## Cleanup after final approval
+
+Apply this default when the user explicitly accepts the finished export. For example, “The final MP4 is approved” triggers cleanup. “The subtitles look good, go ahead and render” authorizes finishing only. Resolve any ambiguity about the accepted case or version before moving files. Respect requests to defer cleanup or keep particular items.
+
+1. **Identify the delivery.** Match the approved MP4 to the latest corresponding timeline, WAV, SRT and Markdown. Preserve every requested final length, variant and custom deliverable. For batches, clean only confirmed cases. Keep working files needed by pending revisions or other versions.
+2. **Verify before moving anything.** Use the package and timeline checks above at the final paths. Confirm that the accepted render matches the cut, subtitles, audio and description, including late changes and any 3D insets. Check that the MP4 decodes and that every timeline link resolves outside the proposed cleanup set. If verification fails, preserve the working files until the issue is resolved.
+3. **Select only generated local files for this case.** Include superseded exports, drafts, review clips, proxies, temporary music, graphics, animation scenes, case-specific scripts, cut lists, logs and checks. Check both the output and work areas. Inspect mixed directories individually. Never sweep a parent folder by name or age, follow symlinks, or move originals, user-supplied assets, NAS files, shared tools, other cases or dependencies. Leave uncertain items in place.
+4. **Use recoverable Trash.** Move the selected items to the operating system's Trash or Recycle Bin. Never empty it or fall back to permanent deletion. If recoverable removal is unavailable, leave the affected items in place and report them.
+5. **Verify again.** Confirm the approved package is intact, rerun the delivery and media-link checks, and make sure only the intended deliverables remain for that case. Link the folder and summarize what went to Trash and any exceptions.
