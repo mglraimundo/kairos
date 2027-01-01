@@ -25,9 +25,17 @@ Use the approved music or follow the skill's instrumental soundtrack guidance. P
 
 Render a high-quality H.264 MP4, progressive 1920 × 1080 by default, square pixels, 4:2:0, Rec. 709, stereo AAC around 256 kb/s at 48 kHz and fast start. Match source color interpretation and timeline cadence. Do not add a second selectable track duplicating burned-in text. Preserve sync to the last frame.
 
+## Thumbnail selection
+
+Use elapsed time in the final edit unless the user identifies another source. If the moment is missing, ask for a timestamp, short range or named maneuver. Accept “you choose” or “skip it.” Continue independent finishing while awaiting a choice. If still pending, share the video for review, state what remains and defer cleanup. Do not infer consent to choose from silence.
+
+- For an exact timestamp, extract the frame displayed at that time. For a range, compare frames within it and select a sharp, well-composed view of the action. Avoid motion blur, transitions and obstructed instruments when possible. For a named step, locate it in the reviewed cut. If timing changes, track the chosen action through the revision and refresh the PNG. Clarify a missing or out-of-bounds moment.
+- Decode the selected frame from the delivered MP4 at native resolution. Save a lossless, same-stem PNG with the displayed framing, color, credit, subtitles and any 3D inset intact. Use a clean view only when requested. Do not crop, retouch or add text by default.
+- Open the PNG, compare it with the requested frame and inspect it at thumbnail size. Report the exact elapsed time. Keep contact sheets and alternatives outside the package.
+
 ## Package and verify
 
-Create one local folder per case and approved length. Use the same descriptive stem, for example `Kairos_case-01`, with exactly these five extensions.
+Create one local folder per case and approved length. Use the same descriptive stem, for example `Kairos_case-01`, with these six extensions by default.
 
 | File | Final check |
 | --- | --- |
@@ -35,9 +43,10 @@ Create one local folder per case and approved length. Use the same descriptive s
 | `.wav` | Check stereo, duration, joins and ending. Verify the soundtrack against the mix after applying gain once. |
 | `.srt` | Check cue timing, text, line breaks and closing cue against the render. |
 | `.mp4` | Decode all frames. Verify frame count, dimensions, cadence, audio sync and black endpoints. Check each join, the left edge, title clearance and representative caption frames. |
+| `.png` | Verify that the screenshot matches the selected moment and video dimensions. |
 | `.md` | Put the title in a single H1, a blank line, then the polished description. No internal review notes. |
 
-Use [the timeline checks](timeline.md) and run the [delivery check](../scripts/check_delivery.py) on the default folder. Supply the actual delivery path when authoring media URLs. Check custom outputs against the user's specification separately. Keep the draft and supporting files outside this folder. When a revision changes timing, update all affected deliverables together. Do not claim a Resolve import was tested from offline validation alone.
+Use [the timeline checks](timeline.md) and run the [delivery check](../scripts/check_delivery.py) on the default folder. Use `--no-thumbnail` only for an explicit opt-out or a legacy five-file package. Supply the actual delivery path when authoring media URLs. Check custom outputs against the user's specification separately. Keep the draft and supporting files outside this folder. When a revision changes timing, update all affected deliverables together. Do not claim a Resolve import was tested from offline validation alone.
 
 ```sh
 uv run /path/to/scripts/check_fcpxml_retimes.py /path/to/finished/Kairos_case-01.fcpxml cuts.csv
@@ -48,8 +57,8 @@ uv run /path/to/scripts/check_delivery.py /path/to/finished
 
 Apply this default when the user explicitly accepts the finished export. For example, “The final MP4 is approved” triggers cleanup. “The subtitles look good, go ahead and render” authorizes finishing only. Resolve any ambiguity about the accepted case or version before moving files. Respect requests to defer cleanup or keep particular items.
 
-1. **Identify the delivery.** Match the approved MP4 to the latest corresponding timeline, WAV, SRT and Markdown. Preserve every requested final length, variant and custom deliverable. For batches, clean only confirmed cases. Keep working files needed by pending revisions or other versions.
-2. **Verify before moving anything.** Use the package and timeline checks above at the final paths. Confirm that the accepted render matches the cut, subtitles, audio and description, including late changes and any 3D insets. Check that the MP4 decodes and that every timeline link resolves outside the proposed cleanup set. If verification fails, preserve the working files until the issue is resolved.
-3. **Select only generated local files for this case.** Include superseded exports, drafts, review clips, proxies, temporary music, graphics, animation scenes, case-specific scripts, cut lists, logs and checks. Check both the output and work areas. Inspect mixed directories individually. Never sweep a parent folder by name or age, follow symlinks, or move originals, user-supplied assets, NAS files, shared tools, other cases or dependencies. Leave uncertain items in place.
+1. **Identify the delivery.** Match the approved MP4 to the latest corresponding timeline, WAV, SRT, Markdown and selected PNG. Preserve the final screenshot through cleanup. Preserve every requested final length, variant and custom deliverable. For batches, clean only confirmed cases. Keep working files needed by pending revisions or other versions.
+2. **Verify before moving anything.** Use the package and timeline checks above at the final paths. Confirm that the accepted render matches the cut, subtitles, audio, description and thumbnail, including late changes and any 3D insets. Check that the MP4 decodes and that every timeline link resolves outside the proposed cleanup set. If verification fails, preserve the working files until the issue is resolved.
+3. **Select only generated local files for this case.** Include superseded exports, drafts, review clips, rejected thumbnail candidates, proxies, temporary music, graphics, animation scenes, case-specific scripts, cut lists, logs and checks. Check both the output and work areas. Inspect mixed directories individually. Never sweep a parent folder by name or age, follow symlinks, or move originals, user-supplied assets, NAS files, shared tools, other cases or dependencies. Leave uncertain items in place.
 4. **Use recoverable Trash.** Move the selected items to the operating system's Trash or Recycle Bin. Never empty it or fall back to permanent deletion. If recoverable removal is unavailable, leave the affected items in place and report them.
 5. **Verify again.** Confirm the approved package is intact, rerun the delivery and media-link checks, and make sure only the intended deliverables remain for that case. Link the folder and summarize what went to Trash and any exceptions.

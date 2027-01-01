@@ -1,13 +1,13 @@
 {
   "name": "kairos",
-  "version": "1.2.2",
-  "description": "Review an ophthalmic teaching edit and subtitles, then finish the approved video with music and captions.",
+  "version": "1.3.0",
+  "description": "Review an ophthalmic teaching edit and subtitles, then finish the approved video with music, captions and a thumbnail.",
   "repository": "https://github.com/mglraimundo/kairos",
   "skills": "./skills/",
   "interface": {
     "displayName": "Kairos",
     "shortDescription": "Edit ophthalmic surgery videos",
-    "longDescription": "Select teaching moments across anterior, posterior and combined surgery. Review the timeline and subtitles first. After approval, deliver the finished MP4, editable timeline, music, subtitles and listing.",
+    "longDescription": "Select teaching moments across anterior, posterior and combined surgery. Review the timeline and subtitles first. After approval, deliver the finished MP4, editable timeline, music, subtitles, listing and thumbnail.",
     "category": "Productivity",
     "capabilities": ["Read", "Write"],
     "defaultPrompt": [

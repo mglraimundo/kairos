@@ -1,6 +1,6 @@
 ---
 name: kairos
-description: Edit and revise ophthalmic surgery videos, including cataract and IOL procedures, corneal surgery, vitrectomy, scleral buckling and combined cases. Use for teaching edits, step selection, FCPXML timelines, MP4 renders, captions, video descriptions, optional 3D animations of specific surgical steps, instrumental music or an introduction to Kairos.
+description: Edit and revise ophthalmic surgery videos, including cataract and IOL procedures, corneal surgery, vitrectomy, scleral buckling and combined cases. Use for teaching edits, step selection, FCPXML timelines, MP4 renders, thumbnail screenshots, captions, video descriptions, optional 3D animations of specific surgical steps, instrumental music or an introduction to Kairos.
 ---
 
 # Kairos
@@ -11,6 +11,7 @@ description: Edit and revise ophthalmic surgery videos, including cataract and I
 - **New edit.** Use the two stages below. Keep the work and deliverables in the local workspace, off the source volume. Read [timeline preparation and verification](references/timeline.md) before reviewing source frames, building a timeline or rendering. Work offline without launching or controlling DaVinci Resolve.
 - **Revision.** Use the latest reviewed version. During review, return the revised draft. For an already finished case, update the affected deliverables in place, preserving approved choices. A change to the cut or subtitle wording reopens review of those changes unless the user directs you to finish them.
 - **Final approval.** When the user accepts the finished edit, follow [cleanup after final approval](references/finishing.md#cleanup-after-final-approval) for that case and version. Do this even if the approval arrives in a later message.
+- **Thumbnail only.** Follow [thumbnail selection](references/finishing.md#thumbnail-selection) using the specified video. Ask for the moment if missing. For an existing delivery, add or update just the PNG without re-rendering the video.
 - **Specific requests.** Respect narrower requests such as just an SRT, a clean timeline, a soundtrack, a preview or a particular export. Do not expand these into a full edit. Explicit instructions about outputs or skipping review take precedence.
 
 ## Optional 3D animations
@@ -25,13 +26,15 @@ For requested animations, follow the [3D animation guide](references/animation.m
 
 Build a clean editable FCPXML with straight cuts and the intended retimes. Start every new or revised project at `00:00:00:00` and verify `tcStart="0s"`. Write the synchronized UTF-8 SRT. Keep these two draft files together in a local review folder outside the final delivery. Verify source ranges, duration, clinical sequence and subtitle timing. Present links, runtime, a concise account of the cut and the numbered subtitle text with timestamps for feedback. For batches, provide a readable numbered review per case.
 
+**Ask for the thumbnail moment during draft review** if the user has not already selected a moment, delegated the choice or declined a screenshot. Ask “Which timestamp or short range in the edited video should I use for the thumbnail?” A named maneuver also works. Group missing choices for a batch. If review is skipped, ask at finishing. Do not repeat the question when the selection is clear.
+
 **Stop for the user's review of both picture and subtitles.** Save the cut list and review state in the work area. Apply feedback against the displayed cue numbers and version, then return the revised draft. Do not start finishing, generate music or render a final MP4 during review. A requested review preview stays separate. Silence, feedback on one cue or a runtime target alone does not approve the draft.
 
 ### 2. Finish the approved version
 
 Proceed when the user approves the cut and subtitles or explicitly says to finish that version. Track approvals per case. Do not repeat the checkpoint for a version already approved. Read [finishing and delivery](references/finishing.md). Preserve the approved frames, retimes, runtime and cue text. Add the 1.005× zoom, short cross-dissolves, fast fades from and to black, burned-in captions, upper-right credit and original music at −10 dB. Render and verify the MP4.
 
-Deliver **one local folder per finished case** containing exactly five files with a common stem by default. Include an editable `.fcpxml`, stereo music `.wav`, editable `.srt`, finished `.mp4` and `.md` with the title and description. Keep drafts, intermediate files and checks elsewhere. Link the folder and the finished video. Report any limitations or requested exceptions.
+Extract the [chosen thumbnail](references/finishing.md#thumbnail-selection) from the finished MP4. Deliver **one local folder per finished case** with six matching files by default. Include an editable `.fcpxml`, stereo music `.wav`, editable `.srt`, finished `.mp4`, `.md` with the title and description, and a full-resolution `.png` screenshot. Keep drafts, intermediate files and checks elsewhere. Link the folder, video and thumbnail and report the frame time. Report any limitations or requested exceptions.
 
 ### After delivery
 
@@ -46,7 +49,7 @@ At the end of a completed edit, you may ask one brief question if a correction o
 Explain Kairos briefly in the user's language. For help alone, stay in chat without opening media, creating files or starting an edit. If the user also requests work, follow the explanation with that work.
 
 1. Explain what to supply. For a first cut, provide the recordings and identify what viewers should learn. Mention optional details such as target length, playback speed, key moments and the operative account. For revisions, identify the reviewed version and give timestamps from it. A written account alone can support a description or provisional captions.
-2. Explain the two coverage choices below and the review checkpoint. Mention that users can request a synchronized 3D inset for a specific maneuver. First the user reviews an editable timeline and separate subtitles. After approval, the finished folder adds the scored, captioned MP4, WAV and Markdown listing. The timeline links to the originals, so keep them available. Explain that accepting the finished video triggers cleanup of local drafts and working files.
+2. Explain the two coverage choices below and the review checkpoint. Mention that users can request a synchronized 3D inset for a specific maneuver. First the user reviews an editable timeline and separate subtitles. After approval, the finished folder adds the scored, captioned MP4, WAV, Markdown listing and a PNG thumbnail from a moment the user chooses. The timeline links to the originals, so keep them available. Explain that accepting the finished video triggers cleanup of local drafts and working files.
 3. Give one short, copyable example tailored to the user's case. If the procedure is unknown, use the current host’s invocation followed by a request such as `Edit this cataract recording into a three-minute teaching video. Focus on the capsular support decision.` Avoid presenting optional details as prerequisites.
 
 ## Select the surgical guide

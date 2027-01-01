@@ -74,7 +74,9 @@ Correct the caption and keep the shot. Show me the revised subtitles.
 
 **Then say “Finish this version.”** Kairos applies a 1.005× zoom, short dissolves between shots and fast fades from and to black. It burns in captions over soft translucent black, places the approved name in the upper right and mixes original arcade synthwave at −10 dB. You can specify a different style, supply music, omit the credit or request individual outputs. Set a recurring credit by putting the exact display name on one line in `~/.config/kairos/credit.txt`.
 
-Each finished case gets one local folder with five files.
+Kairos asks which moment to use for a thumbnail during review if you haven't specified one. Give a timestamp, a short range in the edited video or the name of a maneuver. You can also say “choose for me” or “skip the thumbnail.”
+
+Each finished case gets one local folder with six files by default.
 
 | File | Contents |
 | --- | --- |
@@ -82,6 +84,7 @@ Each finished case gets one local folder with five files.
 | WAV | Full-length stereo instrumental at the original mix level. |
 | SRT | Editable subtitles matching the burned-in cues. Avoid enabling duplicate captions when reopening the finished project. |
 | MP4 | Finished 1080p video with captions and mixed music. |
+| PNG | Full-resolution screenshot of the selected frame from the finished MP4, including any visible captions and 3D insets. |
 | Markdown | Suggested title and description in US English by default. |
 
 See the [finishing guide](plugins/kairos/skills/kairos/references/finishing.md) for styling, music and delivery checks. Music generation depends on the tools available in your client.

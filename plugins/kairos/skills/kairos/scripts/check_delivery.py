@@ -1,8 +1,10 @@
-"""Check the default five-file Kairos package offline. Inspect the render separately."""
+"""Check the Kairos package offline. Inspect the render and screenshot separately."""
 import argparse
 from fractions import Fraction
 from pathlib import Path
 import re
+import struct
+import zlib
 from urllib.parse import unquote, urlsplit
 import wave
 import xml.etree.ElementTree as ET
@@ -36,12 +38,46 @@ def subtitles(path, duration):
     return cues
 
 
-def check(folder):
+def check_thumbnail(path, fmt):
+    """Check PNG structure and canvas. Frame selection requires visual review."""
+    with path.open("rb") as image:
+        if image.read(8) != b"\x89PNG\r\n\x1a\n":
+            raise ValueError("Expected a PNG thumbnail")
+        size = None
+        has_pixels = False
+        while True:
+            header = image.read(8)
+            if len(header) != 8:
+                raise ValueError("Truncated PNG thumbnail")
+            length, kind = struct.unpack(">I4s", header)
+            if length > path.stat().st_size - image.tell() - 4:
+                raise ValueError("Invalid PNG chunk length")
+            data = image.read(length)
+            if image.read(4) != struct.pack(">I", zlib.crc32(data, zlib.crc32(kind))):
+                raise ValueError("Corrupt PNG chunk")
+            if size is None:
+                if kind != b"IHDR" or length != 13:
+                    raise ValueError("Missing PNG header")
+                size = struct.unpack(">II", data[:8])
+                if not all(size) or (fmt is not None and fmt.get("width") and fmt.get("height")
+                                     and size != (int(fmt.get("width")), int(fmt.get("height")))):
+                    raise ValueError("Check thumbnail dimensions against the timeline")
+            elif kind == b"IDAT" and length:
+                has_pixels = True
+            elif kind == b"IEND":
+                if length or not has_pixels or image.read(1):
+                    raise ValueError("Invalid PNG ending or missing image data")
+                return
+
+
+def check(folder, *, thumbnail=True):
     files = [p for p in folder.iterdir() if p.name != ".DS_Store"]
     suffixes = {".fcpxml", ".wav", ".srt", ".mp4", ".md"}
-    if (len(files) != 5 or {p.suffix for p in files} != suffixes or len({p.stem for p in files}) != 1
+    if thumbnail:
+        suffixes.add(".png")
+    if (len(files) != len(suffixes) or {p.suffix for p in files} != suffixes or len({p.stem for p in files}) != 1
             or any(not p.is_file() or not p.stat().st_size for p in files)):
-        raise ValueError("Expected five nonempty, matching FCPXML, WAV, SRT, MP4 and Markdown files")
+        raise ValueError("Expected nonempty files with a common stem and extensions " + ", ".join(sorted(suffixes)))
     paths = {p.suffix: p for p in files}
     listing = paths[".md"].read_text(encoding="utf-8-sig").strip()
     if not re.match(r"^# [^\n]+\n\n\S", listing) or len(re.findall(r"^# ", listing, re.M)) != 1:
@@ -49,6 +85,9 @@ def check(folder):
 
     root = ET.parse(paths[".fcpxml"]).getroot()
     seq, = check_start(root)
+    if thumbnail:
+        formats = {f.get("id"): f for f in root.findall("resources/format")}
+        check_thumbnail(paths[".png"], formats.get(seq.get("format")))
     duration = seconds(seq, "duration")
     cues = subtitles(paths[".srt"], duration)
     with wave.open(str(paths[".wav"])) as audio:
@@ -84,9 +123,12 @@ def check(folder):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
+    parser.add_argument("--no-thumbnail", action="store_true", help="Check a legacy or opted-out five-file package")
+    args = parser.parse_args()
     try:
-        count, length = check(parser.parse_args().folder)
+        count, length = check(args.folder, thumbnail=not args.no_thumbnail)
     except (OSError, ValueError, KeyError, AttributeError, ET.ParseError, ZeroDivisionError,
             EOFError, wave.Error) as error:
         parser.error(str(error))
-    print(f"Package structure OK: five files, {count} subtitles, {float(length):.3f}s. Check the MP4 separately.")
+    files = 5 if args.no_thumbnail else 6
+    print(f"Package structure OK: {files} files, {count} subtitles, {float(length):.3f}s. Inspect media separately.")

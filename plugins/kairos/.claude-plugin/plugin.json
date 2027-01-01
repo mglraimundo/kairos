@@ -1,7 +1,7 @@
 {
   "name": "kairos",
-  "version": "1.2.2",
+  "version": "1.3.0",
   "author": { "name": "mglraimundo" },
-  "description": "Review an ophthalmic teaching edit and subtitles, then finish the approved video with music and captions.",
+  "description": "Review an ophthalmic teaching edit and subtitles, then finish the approved video with music, captions and a thumbnail.",
   "repository": "https://github.com/mglraimundo/kairos"
 }
